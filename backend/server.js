@@ -7,15 +7,15 @@ require('dotenv').config();
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Middleware
+
 app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '../frontend')));
 
-// WAQI API Token - Replace with your actual token
-const WAQI_TOKEN = process.env.WAQI_TOKEN || 'YOUR_WAQI_API_TOKEN_HERE';
 
-// Route to get AQI data
+const WAQI_TOKEN = process.env.WAQI_TOKEN || '4be75c400a9962a9a865cbeb53d5c1c1e9b7d654';
+
+
 app.get('/api/aqi/:city', async (req, res) => {
     try {
         const city = req.params.city;
@@ -44,10 +44,10 @@ app.get('/api/aqi/:city', async (req, res) => {
     }
 });
 
-// Route to get AQI stations for world map
+
 app.get('/api/stations', async (req, res) => {
     try {
-        // Fetch stations for world bounds
+      
         const response = await axios.get(`https://api.waqi.info/map/bounds?token=${WAQI_TOKEN}&latlng=-90,-180,90,180`);
         if (response.data.status === 'ok') {
             res.json(response.data);
@@ -60,12 +60,12 @@ app.get('/api/stations', async (req, res) => {
     }
 });
 
-// Health check
+
 app.get('/api/health', (req, res) => {
     res.json({ status: 'OK', timestamp: new Date().toISOString() });
 });
 
-// Serve frontend
+
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, '../frontend/index.html'));
 });
