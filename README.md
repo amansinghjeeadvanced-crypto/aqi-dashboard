@@ -1,8 +1,11 @@
-# Air Quality Dashboard
+🌫️ Air Quality Dashboard
 
-A modern, animated web dashboard for displaying real-time air quality index (AQI) data.
+A modern interactive web dashboard that displays real-time Air Quality Index (AQI) data for cities around the world.
+The dashboard provides pollution metrics, interactive charts, and a global AQI map.
 
-## Project Structure
+🌍 Live Website
+
+🔗 https://aqi-dashboard-syk6.onrender.com
 
 ```
 Project 1/
